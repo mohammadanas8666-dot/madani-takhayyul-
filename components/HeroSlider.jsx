@@ -3,13 +3,18 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { ArrowRight } from 'lucide-react';
+
+// Same popup as the product cards (loaded only when opened)
+const ProductModal = dynamic(() => import('./ProductModal'), { ssr: false });
 
 const PLACEHOLDER_IMG = 'https://placehold.co/1200x700/1a1e2e/d4af37?text=KAZRI';
 const AUTO_SLIDE_INTERVAL = 3000; // ms between auto-advances
 const RESUME_DELAY = 3500; // ms of no user interaction before auto-slide resumes
 
 export default function HeroSlider({ featuredProducts = [] }) {
+  const [modalProduct, setModalProduct] = useState(null);
   const scrollRef = useRef(null);
   const autoTimerRef = useRef(null);
   const resumeTimerRef = useRef(null);
@@ -79,6 +84,7 @@ export default function HeroSlider({ featuredProducts = [] }) {
   }
 
   return (
+    <>
     <div className="relative w-full overflow-hidden rounded-2xl border border-gold-500/20">
       <div
         ref={scrollRef}
@@ -95,6 +101,11 @@ export default function HeroSlider({ featuredProducts = [] }) {
             <Link
               key={product._id}
               href={`/product/${product._id}`}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+                e.preventDefault();
+                setModalProduct(product);
+              }}
               className="snap-center shrink-0 w-full"
             >
               <div className="relative w-full h-40 sm:h-60 lg:h-72 overflow-hidden bg-black">
@@ -145,5 +156,8 @@ export default function HeroSlider({ featuredProducts = [] }) {
         </div>
       )}
     </div>
+
+    {modalProduct && <ProductModal product={modalProduct} onClose={() => setModalProduct(null)} />}
+    </>
   );
 }
