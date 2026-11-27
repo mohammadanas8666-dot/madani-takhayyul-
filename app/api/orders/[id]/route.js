@@ -2,12 +2,16 @@ import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
 import Order from '@/models/Order';
 import Balance from '@/models/Balance';
+import mongoose from 'mongoose';
 import { requireAdmin } from '@/lib/requireAdmin';
 
 export async function GET(request, { params }) {
   try {
     await connectToDatabase();
     const { id } = await params;
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ success: false, error: 'Order not found' }, { status: 404 });
+    }
     const order = await Order.findById(id);
 
     if (!order) {
@@ -21,7 +25,7 @@ export async function GET(request, { params }) {
   } catch (error) {
     console.error('Error fetching order:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
+import mongoose from 'mongoose';
 import Product from '@/models/Product';
 import { requireAdmin } from '@/lib/requireAdmin';
 
@@ -7,7 +8,10 @@ export async function GET(request, { params }) {
   try {
     await connectToDatabase();
     const { id } = await params;
-    const product = await Product.findById(id);
+    if (!mongoose.isValidObjectId(id)) {
+      return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
+    }
+    const product = await Product.findById(id).lean();
 
     if (!product) {
       return NextResponse.json(
@@ -20,7 +24,7 @@ export async function GET(request, { params }) {
   } catch (error) {
     console.error('Error fetching product by ID:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Failed to fetch product' },
       { status: 500 }
     );
   }

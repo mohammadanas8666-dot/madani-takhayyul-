@@ -27,14 +27,30 @@ export function CartProvider({ children }) {
   }, [cart, isLoaded]);
 
   const addToCart = (product, quantity = 1) => {
+    const qty = Math.max(1, Math.floor(Number(quantity) || 1));
     setCart((prevCart) => {
-      const existingIndex = prevCart.findIndex((item) => item._id === product._id);
-      if (existingIndex > -1) {
-        const updated = [...prevCart];
-        updated[existingIndex].quantity += quantity;
-        return updated;
+      const max = Math.max(1, Math.min(50, product.stock || 50));
+      const existing = prevCart.find((item) => item._id === product._id);
+      if (existing) {
+        return prevCart.map((item) =>
+          item._id === product._id
+            ? { ...item, quantity: Math.min(max, item.quantity + qty) }
+            : item
+        );
       }
-      return [...prevCart, { ...product, quantity }];
+      // Store only what the cart UI + WhatsApp message need (keeps localStorage small)
+      return [
+        ...prevCart,
+        {
+          _id: product._id,
+          name: product.name,
+          price: product.price,
+          category: product.category,
+          stock: product.stock,
+          images: product.images?.[0] ? [product.images[0]] : [],
+          quantity: Math.min(max, qty),
+        },
+      ];
     });
   };
 

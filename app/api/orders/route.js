@@ -6,6 +6,7 @@ import Product from '@/models/Product';
 import { rateLimit, getClientIp } from '@/lib/rateLimit';
 import { requireAdmin } from '@/lib/requireAdmin';
 import { optionalUser } from '@/lib/optionalUser';
+import { CHECKOUT_ENABLED } from '@/lib/featureFlags';
 
 export async function GET(request) {
   try {
@@ -20,6 +21,16 @@ export async function GET(request) {
     if (!userId && !orderId) {
       const authError = await requireAdmin(request);
       if (authError) return authError;
+    }
+
+    // Looking up by userId must be that same verified user (never trust the
+    // query string) — otherwise anyone could read another customer's orders.
+    if (userId) {
+      const { uid } = await optionalUser(request);
+      if (!uid || uid !== userId) {
+        const authError = await requireAdmin(request);
+        if (authError) return authError;
+      }
     }
 
     await connectToDatabase();
@@ -62,7 +73,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error fetching orders:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }
@@ -70,6 +81,15 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    // Orders are taken on WhatsApp now; direct order creation is closed
+    // unless checkout is explicitly re-enabled.
+    if (!CHECKOUT_ENABLED) {
+      return NextResponse.json(
+        { success: false, error: 'Online ordering is currently disabled. Please order via WhatsApp.' },
+        { status: 403 }
+      );
+    }
+
     // Ordering does NOT require login — guests can check out directly.
     // If the customer IS logged in, we still verify their token and link
     // the order to their account (never trust a client-supplied user id).
@@ -167,7 +187,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Error creating order:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Something went wrong. Please try again.' },
       { status: 500 }
     );
   }

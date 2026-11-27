@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
+import { CHECKOUT_ENABLED } from '@/lib/featureFlags';
 
 export async function POST(request) {
   try {
+    if (!CHECKOUT_ENABLED) {
+      return NextResponse.json({ success: false, error: 'Online payment is disabled.' }, { status: 403 });
+    }
     const { amount, currency = 'INR' } = await request.json();
 
     if (!amount) {
@@ -53,7 +57,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Error creating Razorpay order:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Payment could not be started.' },
       { status: 500 }
     );
   }

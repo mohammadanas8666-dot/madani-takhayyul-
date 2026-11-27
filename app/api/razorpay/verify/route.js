@@ -3,9 +3,13 @@ import crypto from 'crypto';
 import connectToDatabase from '@/lib/db';
 import Order from '@/models/Order';
 import Balance from '@/models/Balance';
+import { CHECKOUT_ENABLED } from '@/lib/featureFlags';
 
 export async function POST(request) {
   try {
+    if (!CHECKOUT_ENABLED) {
+      return NextResponse.json({ success: false, error: 'Online payment is disabled.' }, { status: 403 });
+    }
     const {
       razorpay_order_id,
       razorpay_payment_id,
@@ -22,7 +26,7 @@ export async function POST(request) {
     const key_secret = process.env.RAZORPAY_KEY_SECRET;
 
     // Signature verification logic
-    if (!isMock && key_secret) {
+    if (key_secret) {
       const generated_signature = crypto
         .createHmac('sha256', key_secret)
         .update(`${razorpay_order_id}|${razorpay_payment_id}`)
@@ -66,7 +70,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Error verifying payment:', error);
     return NextResponse.json(
-      { success: false, error: error.message },
+      { success: false, error: 'Payment verification failed.' },
       { status: 500 }
     );
   }

@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-const CATEGORIES = ['Wedding Item', 'Pagdi', 'Naqab', 'Dupatta', 'Jubba', 'Nalain Paak', 'Talbeena', 'Madecine'];
+const CATEGORIES = ['Wedding Item', 'Pagdi', 'Naqab', 'Dupatta', 'Jubba', 'Kurta Pajama', 'Sadri', 'Nalain Paak', 'Talbeena', 'Madecine'];
 
 const ProductSchema = new mongoose.Schema(
   {
@@ -46,6 +46,12 @@ const ProductSchema = new mongoose.Schema(
     fabric: {
       type: String,
       trim: true,
+      default: '',
+    },
+    badge: {
+      type: String,
+      trim: true,
+      maxlength: 20,
       default: '',
     },
     isFeaturedInSlider: {

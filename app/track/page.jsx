@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Header from '@/components/Header';
 import { useAuth } from '@/context/AuthContext';
+import { authFetch } from '@/lib/authFetch';
 import { 
   Truck, 
   Search, 
@@ -55,7 +56,7 @@ function TrackOrderContent() {
       fetchOrderById(initialOrderId);
     } else if (currentUser) {
       // Fetch user's order history
-      fetch(`/api/orders?userId=${currentUser.uid}`)
+      authFetch(`/api/orders?userId=${currentUser.uid}`)
         .then((res) => res.json())
         .then((data) => {
           if (data.success && data.orders) {

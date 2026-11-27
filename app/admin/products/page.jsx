@@ -28,6 +28,7 @@ const EMPTY_FORM = {
   color: '',
   size: '',
   fabric: '',
+  badge: '',
   isFeaturedInSlider: false,
   description: '',
   images: [],
@@ -84,6 +85,7 @@ export default function AdminProductsPage() {
       color: product.color || '',
       size: product.size || '',
       fabric: product.fabric || '',
+      badge: product.badge || '',
       isFeaturedInSlider: Boolean(product.isFeaturedInSlider),
       description: product.description || '',
       images: product.images || [],
@@ -456,6 +458,21 @@ export default function AdminProductsPage() {
                     className="w-full bg-dark-950 border border-gold-900/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">Badge (optional)</label>
+                <select
+                  value={formData.badge}
+                  onChange={(e) => setFormData({ ...formData, badge: e.target.value })}
+                  className="w-full bg-dark-950 border border-gold-900/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500"
+                >
+                  <option value="">None</option>
+                  <option value="Bestseller">Bestseller</option>
+                  <option value="Trending">Trending</option>
+                  <option value="Premium">Premium</option>
+                  <option value="New Arrival">New Arrival</option>
+                </select>
               </div>
 
               <div>

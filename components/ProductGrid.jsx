@@ -1,10 +1,30 @@
 'use client';
 
 import ProductCard from './ProductCard';
-import { Loader2, PackageX } from 'lucide-react';
+import { Loader2, PackageX, Shirt, Crown, Gem, Sparkles, Footprints, Pill, UtensilsCrossed, UserRound, LayoutGrid, Flower2 } from 'lucide-react';
 import { PRODUCT_CATEGORIES } from '@/lib/categories';
 
-const CATEGORIES = ['All', ...PRODUCT_CATEGORIES];
+// Order + icons for the category strip (anything new falls back to the end)
+const CHIP_ORDER = ['Jubba', 'Kurta Pajama', 'Sadri', 'Pagdi', 'Naqab', 'Wedding Item'];
+const CHIP_LABEL = { 'Wedding Item': 'Wedding' };
+const CHIP_ICON = {
+  All: LayoutGrid,
+  Jubba: Shirt,
+  'Kurta Pajama': Shirt,
+  Sadri: Shirt,
+  Pagdi: Crown,
+  Naqab: UserRound,
+  'Wedding Item': Gem,
+  Dupatta: Sparkles,
+  'Nalain Paak': Footprints,
+  Talbeena: UtensilsCrossed,
+  Madecine: Pill,
+};
+const CATEGORIES = [
+  'All',
+  ...CHIP_ORDER.filter((c) => PRODUCT_CATEGORIES.includes(c)),
+  ...PRODUCT_CATEGORIES.filter((c) => !CHIP_ORDER.includes(c)),
+];
 
 export default function ProductGrid({
   products = [],
@@ -17,33 +37,45 @@ export default function ProductGrid({
 }) {
   return (
     <section className="my-6">
-      {/* Category Filter Bar — sticky just below the header so it stays
-          reachable while scrolling through a long product list */}
-      <div className="sticky top-16 z-30 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3 mb-5 bg-dark-950/95 backdrop-blur-md border-b border-gold-900/30">
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => onCategoryChange && onCategoryChange(cat)}
-              className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition-all ${
-                selectedCategory === cat
-                  ? 'bg-gold-500 text-dark-950 border-gold-500 shadow-md shadow-gold-500/20'
-                  : 'bg-dark-900 text-slate-300 border-gold-900/40 hover:border-gold-500/50 hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      {/* Category strip */}
+      <div className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3">
+        <div className="flex items-stretch gap-2.5 overflow-x-auto scrollbar-none pb-1">
+          {CATEGORIES.map((cat) => {
+            const Icon = CHIP_ICON[cat] || Flower2;
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => onCategoryChange && onCategoryChange(cat)}
+                aria-pressed={active}
+                className={`shrink-0 w-[84px] sm:w-24 flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-2xl border text-center transition-all active:scale-95 ${
+                  active
+                    ? 'border-gold-400 bg-emerald-900/50 text-gold-300 shadow-[0_0_14px_rgba(212,175,55,0.35)]'
+                    : 'border-gold-900/60 bg-emerald-950/40 text-slate-200 hover:border-gold-500/50'
+                }`}
+              >
+                <Icon className={`w-7 h-7 ${active ? 'text-gold-400' : 'text-gold-300/80'}`} strokeWidth={1.5} />
+                <span className="text-xs font-semibold leading-tight">{CHIP_LABEL[cat] || cat}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Result count */}
-      <div className="flex items-center justify-between mb-4 px-0.5">
-        <p className="text-xs text-slate-400">
+      {/* Heading + count */}
+      <div className="flex items-end justify-between gap-3 mt-4 mb-4 px-0.5">
+        <div>
+          <h2 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
+            <Flower2 className="w-7 h-7 text-gold-400" strokeWidth={1.4} />
+            {selectedCategory === 'All' ? 'Featured Products' : CHIP_LABEL[selectedCategory] || selectedCategory}
+          </h2>
+          <div className="mt-1 h-0.5 w-16 bg-gold-500/80 rounded" />
+        </div>
+        <p className="text-xs sm:text-sm text-slate-300 text-right shrink-0">
           {selectedCategory === 'All' ? (
-            <>Showing <strong className="text-white">{products.length}</strong> of <strong className="text-white">{totalCount}</strong> products</>
+            <>Showing <strong className="text-gold-400">{products.length}</strong> of <strong className="text-white">{totalCount}</strong> products</>
           ) : (
-            <><strong className="text-white">{totalCount}</strong> product{totalCount !== 1 ? 's' : ''} in <strong className="text-gold-400">{selectedCategory}</strong></>
+            <><strong className="text-gold-400">{totalCount}</strong> product{totalCount !== 1 ? 's' : ''}</>
           )}
         </p>
       </div>
@@ -67,8 +99,8 @@ export default function ProductGrid({
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-          {products.map((product) => (
-            <ProductCard key={product._id} product={product} />
+          {products.map((product, idx) => (
+            <ProductCard key={product._id} product={product} priority={idx < 2} />
           ))}
         </div>
       )}

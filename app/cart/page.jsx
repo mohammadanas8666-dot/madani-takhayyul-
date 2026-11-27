@@ -4,7 +4,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import { useCart } from '@/context/CartContext';
-import { ShoppingBag, Trash2, ArrowRight, Minus, Plus, ArrowLeft } from 'lucide-react';
+import { ShoppingBag, Trash2, ArrowRight, Minus, Plus, ArrowLeft, MessageCircle } from 'lucide-react';
+import { buildCartMessage, openWhatsApp } from '@/lib/whatsapp';
+
+const CHECKOUT_ENABLED = process.env.NEXT_PUBLIC_ENABLE_CHECKOUT === 'true';
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal } = useCart();
@@ -135,15 +138,24 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <Link
-                href="/checkout"
-                className="w-full py-3.5 px-6 rounded-xl bg-gold-600 hover:bg-gold-500 text-dark-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-gold-500/20 transition-all hover:scale-[1.02]"
+              <button
+                onClick={() => openWhatsApp(buildCartMessage(cart, grandTotal, window.location.origin))}
+                className="w-full py-3.5 px-6 rounded-xl border border-gold-500/60 bg-emerald-900/80 hover:bg-emerald-800 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
               >
-                Proceed to Checkout <ArrowRight className="w-4 h-4" />
-              </Link>
+                <MessageCircle className="w-4 h-4 text-emerald-400" /> Order on WhatsApp
+              </button>
+
+              {CHECKOUT_ENABLED && (
+                <Link
+                  href="/checkout"
+                  className="w-full py-3.5 px-6 rounded-xl bg-gold-600 hover:bg-gold-500 text-dark-950 font-black text-sm flex items-center justify-center gap-2 transition-all"
+                >
+                  Proceed to Checkout <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
 
               <p className="text-[11px] text-slate-500 text-center">
-                Taxes and shipping fees calculated at checkout.
+                Naam, address aur baaki details owner WhatsApp par poochhega.
               </p>
             </div>
 

@@ -7,7 +7,6 @@ import {
   Menu,
   Search,
   ShoppingBag,
-  Truck,
   Info,
   User as UserIcon,
   ShieldCheck,
@@ -47,14 +46,14 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
           <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="relative w-9 h-9 rounded-full overflow-hidden shadow-md shadow-gold-900/40 group-hover:scale-105 transition-transform shrink-0">
-                <Image src="/logo.png" alt="KAZRI" fill className="object-cover" />
+                <Image src="/logo.png" alt="MYKAZRI" fill sizes="36px" priority className="object-cover" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-extrabold text-xl tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
-                  KAZRI
+                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                  MY<span className="text-gold-400">KAZRI</span>
                 </span>
-                <span className="text-[9px] text-slate-400 tracking-wide hidden sm:block">
-                  a madni takhayyul product
+                <span className="text-[9px] sm:text-[10px] text-slate-300 tracking-wide">
+                  — Islamic Products Store —
                 </span>
               </div>
             </Link>
@@ -72,17 +71,6 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
               <Search className="w-5 h-5" />
             </button>
 
-            {/* Track Order Icon */}
-            <Link
-              href="/track"
-              className="p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors flex items-center gap-1"
-              title="Track Order"
-              id="track-order-icon-btn"
-            >
-              <Truck className="w-5 h-5" />
-              <span className="hidden md:inline text-xs font-medium">Track</span>
-            </Link>
-
             {/* Cart Icon */}
             <Link
               href="/cart"
@@ -92,7 +80,7 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-gold-500 text-dark-950 font-black text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md animate-pulse">
+                <span className="absolute -top-1 -right-1 bg-gold-500 text-dark-950 font-black text-xs w-5 h-5 rounded-full flex items-center justify-center shadow-md">
                   {cartCount}
                 </span>
               )}
@@ -138,7 +126,7 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
             ) : (
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="flex items-center gap-1.5 bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold px-3 py-1.5 rounded-lg text-xs sm:text-sm shadow-md hover:shadow-gold-500/20 transition-all"
+                className="flex items-center gap-1.5 border border-gold-400 text-gold-300 hover:bg-gold-500/10 font-bold px-3 py-1.5 rounded-full text-xs sm:text-sm transition-all"
                 id="login-btn"
               >
                 <UserIcon className="w-4 h-4" />

@@ -3,9 +3,15 @@ import { AuthProvider } from '@/context/AuthContext';
 import { CartProvider } from '@/context/CartContext';
 
 export const metadata = {
-  title: 'KAZRI — Premium Islamic Wear',
-  description: 'A Madni Takhayyul product. Shop premium Pagdi, Naqab, Dupatta, Wedding Items and more with fast shipping, secure Razorpay checkout, and live order tracking.',
-  keywords: 'kazri, madni takhayyul, islamic wear, pagdi, amama, jubba, kurta, thobe, rumal, topi, islamic clothing',
+  title: 'MYKAZRI — Islamic Products Store',
+  description: 'Jubba, Kurta Pajama, Sadri, Pagdi, Naqab, Wedding items and more. Order easily on WhatsApp.',
+  keywords: 'mykazri, kazri, madni takhayyul, islamic wear, pagdi, jubba, kurta pajama, sadri, naqab',
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#090a0f',
 };
 
 export default function RootLayout({ children }) {
