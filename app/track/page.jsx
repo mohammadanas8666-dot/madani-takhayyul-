@@ -84,7 +84,7 @@ function TrackOrderContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-dark-950 text-slate-100">
+    <div className="min-h-screen flex flex-col text-slate-100">
       <Header />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -278,7 +278,7 @@ function TrackOrderContent() {
 export default function TrackPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-dark-950 flex items-center justify-center text-gold-400">
+      <div className="min-h-screen flex items-center justify-center text-gold-400">
         <Loader2 className="w-8 h-8 animate-spin" />
       </div>
     }>

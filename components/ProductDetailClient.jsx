@@ -91,7 +91,7 @@ export default function ProductDetailClient({ id, initialProduct = null }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-dark-950 flex flex-col">
+      <div className="min-h-screen flex flex-col">
         <Header />
         <div className="flex-1 flex items-center justify-center text-gold-400">
           <Loader2 className="w-8 h-8 animate-spin" />
@@ -102,7 +102,7 @@ export default function ProductDetailClient({ id, initialProduct = null }) {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-dark-950 flex flex-col">
+      <div className="min-h-screen flex flex-col">
         <Header />
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center text-white">
           <h2 className="text-2xl font-bold mb-2">Product Not Found</h2>
@@ -146,7 +146,7 @@ export default function ProductDetailClient({ id, initialProduct = null }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-dark-950 text-slate-100">
+    <div className="min-h-screen flex flex-col text-slate-100">
       <Header />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">

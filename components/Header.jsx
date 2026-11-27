@@ -27,14 +27,14 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gold-900/40 text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-black/85 backdrop-blur-md border-b border-gold-500/15 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
 
           {/* Left: 3-line hamburger menu */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSideMenuOpen(true)}
-              className="p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-500"
               aria-label="Open navigation menu"
               id="hamburger-menu-btn"
             >
@@ -49,22 +49,22 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
                 <Image src="/logo.png" alt="MYKAZRI" fill sizes="36px" priority className="object-cover" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                <span className="font-extrabold text-lg sm:text-2xl tracking-tight text-white">
                   MY<span className="text-gold-400">KAZRI</span>
                 </span>
-                <span className="text-[9px] sm:text-[10px] text-slate-300 tracking-wide">
-                  — Islamic Products Store —
+                <span className="text-[8px] sm:text-[10px] text-gold-300/80 tracking-wider whitespace-nowrap">
+                  Islamic Products Store
                 </span>
               </div>
             </Link>
           </div>
 
           {/* Right: Search, Cart, Track, About, User/Auth */}
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-0.5 sm:gap-3">
             {/* Search trigger */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
-              className="p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors"
               title="Search products"
               id="search-icon-btn"
             >
@@ -74,7 +74,7 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
             {/* Cart Icon */}
             <Link
               href="/cart"
-              className="p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors relative"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors relative"
               title="View Cart"
               id="cart-icon-btn"
             >
@@ -89,7 +89,7 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
             {/* About Icon */}
             <Link
               href="/about"
-              className="p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors hidden sm:block"
+              className="p-1.5 sm:p-2 rounded-lg text-slate-300 hover:text-gold-400 hover:bg-dark-800 transition-colors hidden sm:block"
               title="About Us"
               id="about-icon-btn"
             >
@@ -126,7 +126,7 @@ export default function Header({ onSearchChange, searchTerm = '' }) {
             ) : (
               <button
                 onClick={() => setIsAuthModalOpen(true)}
-                className="flex items-center gap-1.5 border border-gold-400 text-gold-300 hover:bg-gold-500/10 font-bold px-3 py-1.5 rounded-full text-xs sm:text-sm transition-all"
+                className="flex items-center gap-1.5 border border-gold-400 text-gold-300 hover:bg-gold-500/10 font-bold px-2.5 py-1 rounded-full text-xs sm:text-sm transition-all"
                 id="login-btn"
               >
                 <UserIcon className="w-4 h-4" />

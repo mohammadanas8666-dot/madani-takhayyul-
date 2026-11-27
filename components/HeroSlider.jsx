@@ -3,6 +3,7 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const PLACEHOLDER_IMG = 'https://placehold.co/1200x700/1a1e2e/d4af37?text=KAZRI';
 const AUTO_SLIDE_INTERVAL = 3000; // ms between auto-advances
@@ -78,7 +79,7 @@ export default function HeroSlider({ featuredProducts = [] }) {
   }
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full overflow-hidden rounded-2xl border border-gold-500/20">
       <div
         ref={scrollRef}
         onPointerDown={handleUserInteraction}
@@ -94,9 +95,9 @@ export default function HeroSlider({ featuredProducts = [] }) {
             <Link
               key={product._id}
               href={`/product/${product._id}`}
-              className="snap-center shrink-0 w-full group"
+              className="snap-center shrink-0 w-full"
             >
-              <div className="relative w-full h-72 sm:h-96 lg:h-[28rem] overflow-hidden bg-dark-900">
+              <div className="relative w-full h-40 sm:h-60 lg:h-72 overflow-hidden bg-black">
                 <Image
                   src={imgUrl}
                   alt={product.name}
@@ -105,28 +106,21 @@ export default function HeroSlider({ featuredProducts = [] }) {
                   sizes="100vw"
                   className="object-cover object-right"
                 />
-                {/* Left-to-right dark fade so the text is readable on any photo */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-transparent to-transparent" />
 
-                <div className="absolute inset-y-0 left-0 w-3/5 max-w-md px-5 sm:px-10 flex flex-col justify-center gap-3">
-                  <span className="text-gold-300 text-xs sm:text-sm font-semibold tracking-widest uppercase">
+                <div className="absolute inset-y-0 left-0 w-3/5 max-w-sm px-4 sm:px-8 flex flex-col justify-center gap-1.5 sm:gap-2">
+                  <span className="text-gold-300 text-[10px] sm:text-xs font-semibold tracking-widest uppercase line-clamp-1">
                     {product.category}
                   </span>
                   <h3
-                    className="text-white font-bold text-3xl sm:text-5xl leading-tight line-clamp-3"
+                    className="text-white font-bold text-lg sm:text-3xl leading-tight line-clamp-2"
                     style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
                   >
                     {product.name}
                   </h3>
-                  <div className="flex items-center gap-2">
-                    <span className="h-px w-10 bg-gold-500/70" />
-                    <span className="text-gold-400 text-xs">✦</span>
-                    <span className="h-px w-10 bg-gold-500/70" />
-                  </div>
-                  <p className="text-slate-200 text-sm sm:text-base">₹{product.price}</p>
-                  <span className="mt-1 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-b from-gold-300 to-gold-500 text-dark-950 font-extrabold text-sm px-5 py-2.5 shadow-lg shadow-gold-500/20">
-                    Shop Now →
+                  <p className="text-gold-300 text-xs sm:text-base font-semibold">&#8377;{product.price}</p>
+                  <span className="mt-0.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-b from-gold-300 to-gold-500 text-dark-950 font-bold text-[11px] sm:text-sm px-3.5 py-1.5">
+                    Shop Now <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </div>
@@ -137,14 +131,14 @@ export default function HeroSlider({ featuredProducts = [] }) {
 
       {/* Dot Indicators */}
       {featuredProducts.length > 1 && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
           {featuredProducts.map((_, i) => (
             <button
               key={i}
               onClick={() => goToSlide(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                i === activeIndex ? 'w-6 bg-gold-400' : 'w-2 bg-white/90'
+              className={`h-1.5 rounded-full transition-all ${
+                i === activeIndex ? 'w-5 bg-gold-400' : 'w-1.5 bg-white/70'
               }`}
             />
           ))}

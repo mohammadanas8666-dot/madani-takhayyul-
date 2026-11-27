@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Grid,
   Layers,
+  ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { PRODUCT_CATEGORIES } from '@/lib/categories';
@@ -134,7 +135,7 @@ export default function SideMenu({ isOpen, onClose }) {
                     onClick={onClose}
                     className="block px-3 py-1.5 text-xs text-gold-200 hover:text-gold-100 hover:underline"
                   >
-                    • Product Management
+                    <ChevronRight className="inline w-3 h-3 -mt-0.5 mr-1" />Product Management
                   </Link>
                 </li>
                 <li>
@@ -143,7 +144,7 @@ export default function SideMenu({ isOpen, onClose }) {
                     onClick={onClose}
                     className="block px-3 py-1.5 text-xs text-gold-200 hover:text-gold-100 hover:underline"
                   >
-                    • Order Flow & Tracking
+                    <ChevronRight className="inline w-3 h-3 -mt-0.5 mr-1" />Order Flow & Tracking
                   </Link>
                 </li>
                 <li>
@@ -152,7 +153,7 @@ export default function SideMenu({ isOpen, onClose }) {
                     onClick={onClose}
                     className="block px-3 py-1.5 text-xs text-gold-200 hover:text-gold-100 hover:underline"
                   >
-                    • Revenue & Payouts
+                    <ChevronRight className="inline w-3 h-3 -mt-0.5 mr-1" />Revenue & Payouts
                   </Link>
                 </li>
                 <li>
@@ -161,7 +162,7 @@ export default function SideMenu({ isOpen, onClose }) {
                     onClick={onClose}
                     className="block px-3 py-1.5 text-xs text-gold-200 hover:text-gold-100 hover:underline"
                   >
-                    • Registered Users
+                    <ChevronRight className="inline w-3 h-3 -mt-0.5 mr-1" />Registered Users
                   </Link>
                 </li>
               </ul>

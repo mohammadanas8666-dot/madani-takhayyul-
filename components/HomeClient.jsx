@@ -101,7 +101,7 @@ export default function HomeClient({ initialProducts = [], initialFeatured = [],
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-dark-950 text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col text-slate-100 overflow-x-hidden">
       {/* Navigation Header */}
       <Header
         searchTerm={searchTerm}
@@ -109,10 +109,10 @@ export default function HomeClient({ initialProducts = [], initialFeatured = [],
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3">
 
         {/* Auto-Sliding Featured Strip — edge-to-edge width, starts sliding right automatically on load, owner-controlled via dashboard */}
-        <div className="-mx-4 sm:-mx-6 lg:-mx-8">
+        <div>
           <HeroSlider featuredProducts={featuredProducts} />
         </div>
 
@@ -129,7 +129,7 @@ export default function HomeClient({ initialProducts = [], initialFeatured = [],
       </main>
 
       {/* Footer */}
-      <footer className="bg-dark-900 border-t border-gold-900/40 text-slate-400 py-8 mt-8">
+      <footer className="bg-black/40 border-t border-gold-500/15 text-slate-400 py-8 mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2">
             <div className="relative w-7 h-7 rounded-full overflow-hidden shrink-0">

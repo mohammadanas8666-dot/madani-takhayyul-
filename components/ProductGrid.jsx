@@ -37,9 +37,9 @@ export default function ProductGrid({
 }) {
   return (
     <section className="my-6">
-      {/* Category strip */}
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3">
-        <div className="flex items-stretch gap-2.5 overflow-x-auto scrollbar-none pb-1">
+      {/* Category strip (compact) */}
+      <div className="py-2">
+        <div className="flex items-stretch gap-2 overflow-x-auto scrollbar-none">
           {CATEGORIES.map((cat) => {
             const Icon = CHIP_ICON[cat] || Flower2;
             const active = selectedCategory === cat;
@@ -48,14 +48,14 @@ export default function ProductGrid({
                 key={cat}
                 onClick={() => onCategoryChange && onCategoryChange(cat)}
                 aria-pressed={active}
-                className={`shrink-0 w-[84px] sm:w-24 flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-2xl border text-center transition-all active:scale-95 ${
+                className={`shrink-0 w-[62px] sm:w-20 flex flex-col items-center justify-center gap-1 py-2 px-0.5 rounded-xl border text-center transition-colors active:scale-95 ${
                   active
-                    ? 'border-gold-400 bg-emerald-900/50 text-gold-300 shadow-[0_0_14px_rgba(212,175,55,0.35)]'
-                    : 'border-gold-900/60 bg-emerald-950/40 text-slate-200 hover:border-gold-500/50'
+                    ? 'border-gold-400/80 bg-emerald-900/40 text-gold-300'
+                    : 'border-white/10 bg-black/30 text-slate-300 hover:border-gold-500/40'
                 }`}
               >
-                <Icon className={`w-7 h-7 ${active ? 'text-gold-400' : 'text-gold-300/80'}`} strokeWidth={1.5} />
-                <span className="text-xs font-semibold leading-tight">{CHIP_LABEL[cat] || cat}</span>
+                <Icon className={`w-5 h-5 ${active ? 'text-gold-400' : 'text-gold-300/70'}`} strokeWidth={1.6} />
+                <span className="text-[10px] sm:text-xs font-medium leading-tight">{CHIP_LABEL[cat] || cat}</span>
               </button>
             );
           })}
@@ -63,17 +63,17 @@ export default function ProductGrid({
       </div>
 
       {/* Heading + count */}
-      <div className="flex items-end justify-between gap-3 mt-4 mb-4 px-0.5">
-        <div>
-          <h2 className="flex items-center gap-2 text-2xl sm:text-3xl font-bold text-white" style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}>
-            <Flower2 className="w-7 h-7 text-gold-400" strokeWidth={1.4} />
-            {selectedCategory === 'All' ? 'Featured Products' : CHIP_LABEL[selectedCategory] || selectedCategory}
-          </h2>
-          <div className="mt-1 h-0.5 w-16 bg-gold-500/80 rounded" />
-        </div>
-        <p className="text-xs sm:text-sm text-slate-300 text-right shrink-0">
+      <div className="flex items-center justify-between gap-3 mt-2 mb-3 px-0.5">
+        <h2
+          className="flex items-center gap-1.5 text-base sm:text-xl font-semibold text-white whitespace-nowrap"
+          style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+        >
+          <Flower2 className="w-4 h-4 sm:w-5 sm:h-5 text-gold-400" strokeWidth={1.6} />
+          {selectedCategory === 'All' ? 'Featured Products' : CHIP_LABEL[selectedCategory] || selectedCategory}
+        </h2>
+        <p className="text-[11px] sm:text-xs text-slate-400 text-right shrink-0">
           {selectedCategory === 'All' ? (
-            <>Showing <strong className="text-gold-400">{products.length}</strong> of <strong className="text-white">{totalCount}</strong> products</>
+            <>Showing <strong className="text-gold-400">{products.length}</strong> of <strong className="text-slate-200">{totalCount}</strong></>
           ) : (
             <><strong className="text-gold-400">{totalCount}</strong> product{totalCount !== 1 ? 's' : ''}</>
           )}
@@ -98,7 +98,7 @@ export default function ProductGrid({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {products.map((product, idx) => (
             <ProductCard key={product._id} product={product} priority={idx < 2} />
           ))}

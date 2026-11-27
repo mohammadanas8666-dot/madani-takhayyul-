@@ -57,7 +57,7 @@ export default function ProductModal({ product, onClose }) {
       aria-label={product.name}
     >
       <div
-        className="relative w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-dark-900 border border-gold-500/30 shadow-2xl"
+        className="relative w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#08110e] border border-gold-500/30 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

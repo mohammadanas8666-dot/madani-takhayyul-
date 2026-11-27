@@ -596,7 +596,7 @@ export default function AdminOrdersPage() {
                 Update Order Status
               </h3>
               <button onClick={() => setEditingOrder(null)} className="text-slate-400 hover:text-white text-xs">
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
